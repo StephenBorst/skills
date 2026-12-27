@@ -1,6 +1,6 @@
 ---
 name: nexus
-description: Non-custodial perpetual DEX on Arbitrum with an autonomous trading agent. Use when user says buy, sell, trade, long, short, open position, close position, flip trade, set leverage, deposit USDC, withdraw funds, check balance, view positions, cancel order, copy a thesis, publish trade on-chain, check leaderboard, top traders, top callers, caller record, Rep Score, market intel, crypto news, funding rate, thesis, analyst feed, who's winning on Nexus, deploy an agent, run a trading bot, autonomous agent, paper trade, activate my agent, go live, autonomous mode, pause agent, kill agent, agent status, how's my agent, fund my agent, top agents, deploy your best strategy, winning strategy, proven strategy, strategy preset, what's winning, top strategy, run the proven one, trailing stop, scale out, take profit ladder, DCA, safety orders, webhook, tradingview signal, regime filter, backtest, agent leaderboard, prove it on-chain, verify on-chain, verify on arbitrum, is it self-funding, where does revenue go, what can you not do with my wallet.
+description: Non-custodial perpetual DEX on Arbitrum with an autonomous trading agent. Use when user says buy, sell, trade, long, short, open position, close position, flip trade, set leverage, deposit USDC, withdraw funds, check balance, view positions, cancel order, copy a thesis, publish trade on-chain, check leaderboard, top traders, top callers, caller record, Rep Score, market intel, crypto news, funding rate, thesis, analyst feed, who's winning on Nexus, deploy an agent, run a trading bot, autonomous agent, paper trade, activate my agent, go live, autonomous mode, pause agent, kill agent, agent status, how's my agent, start a strategy by name, dry run, price alert, tell me when a coin hits a price, fund my agent, top agents, deploy your best strategy, winning strategy, proven strategy, strategy preset, what's winning, top strategy, run the proven one, trailing stop, scale out, take profit ladder, DCA, safety orders, webhook, tradingview signal, regime filter, backtest, agent leaderboard, prove it on-chain, verify on-chain, verify on arbitrum, is it self-funding, where does revenue go, what can you not do with my wallet.
 metadata:
   {
     "clawdbot":
@@ -140,6 +140,8 @@ POST https://og.nexustradinglabs.com/agent/<walletAddress>/bankr/activate
   `GET https://og.nexustradinglabs.com/auth/challenge?wallet=<wallet>&action=<action>` → `{ challenge, nonce, expires }`
   → `sign_message({ message: challenge })` → add `"nonce"` and `"v2Sig"` to the body. 120 seconds, single use: fetch it
   right before the call, after the user said yes. KILL, pause and back-to-paper need no challenge.
+- **A Nexus strategy by name** ("run Quiet reclaim on paper", "do a dry run"): one call, `POST /agent/<wallet>/start`, Paper or
+  Dry run only. See references/strategy-start.md.
 - **Strategy:** the user picks `signalMode`. `MOMENTUM` / `MEAN_REVERSION` require
   **Nexus PRO** — if the user isn't PRO, say so and default to `CONFLUENCE`. The free
   strategies are `CONFLUENCE`, `FUNDING_ONLY`, `OI_ONLY`. All thresholds are user-tunable.
@@ -297,6 +299,7 @@ agent has checked the chain itself:
 | Index a registration you sent yourself | `POST https://og.nexustradinglabs.com/theses/index` | None (txHash + wallet) |
 | Where my calls stand (state + live distances) | `GET https://og.nexustradinglabs.com/theses/status/:wallet` | None |
 | **Deploy / arm agent** | `POST https://og.nexustradinglabs.com/agent/:wallet/bankr/activate` | session (all modes) + challenge to arm AUTONOMOUS |
+| **Start a strategy by name (Paper / Dry run)** | `POST https://og.nexustradinglabs.com/agent/:wallet/start` | session |
 | **Change agent mode** | `POST https://og.nexustradinglabs.com/agent/:wallet/bankr/mode` | session (+ challenge to AUTONOMOUS) |
 | **Update agent config** | `PUT https://og.nexustradinglabs.com/agent/:wallet/config` | session (+ challenge to raise size/leverage live) |
 | **Agent status** | `GET https://og.nexustradinglabs.com/agent/:wallet` | public read |
@@ -307,6 +310,7 @@ agent has checked the chain itself:
 | **Agent ledger (on-chain proof)** | `GET https://og.nexustradinglabs.com/agents/ledger` | public |
 | **Enable agent webhook (PRO)** | `POST https://og.nexustradinglabs.com/agent/:wallet/webhook/enable` | session |
 | **Fire webhook signal (PRO)** | `POST https://og.nexustradinglabs.com/agent/hook/:token` | token in URL |
+| Price alerts (list, add, remove) | `POST https://og.nexustradinglabs.com/alerts/price/:wallet[/add\|/remove\|/channels]` | labAuth (in body) |
 | Mark price | `GET https://og.nexustradinglabs.com/mark-price?symbol=BTC` | public |
 | Funding rate | `GET https://og.nexustradinglabs.com/funding-rate?symbol=BTC` | public |
 | 24h stats | `GET https://og.nexustradinglabs.com/24h-stats?symbol=BTC` | public |
@@ -333,6 +337,8 @@ agent has checked the chain itself:
 - **references/trading.md** — full trade flow, registration, SL/TP, close, cancel, order-status, order-history, positions, leverage
 - **references/deposit-withdraw.md** — deposit USDC, withdraw, settle PnL, balance
 - **references/agent.md** — deploy/arm/fund/kill the autonomous agent, mode flips (PAPER/ASSISTED/AUTONOMOUS), status formatting, safety gates
+- **references/strategy-start.md** — start one of Nexus's strategies by name on Paper or as a Dry run, read its log, switch or stop it
+- **references/price-alerts.md** — "tell me when BTC hits 60k": set, list and remove price alerts, link Telegram
 - **references/feed-leaderboard.md** — public feed, the Lab signature (`labAuth`) + saving to a Lab, thesis copy flow, on-chain registry, the graded caller board + records, notifications, comments
 - **references/market-data.md** — mark price, funding rate, 24h stats, error codes, retry logic, rate limits, testnet
 - **references/intel.md** — market facts, never signals: one coin, every market, funding by its own period, tracked wallets, wallet lookup, economic calendar
