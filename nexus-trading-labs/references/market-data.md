@@ -20,7 +20,7 @@ GET https://og.nexustradinglabs.com/funding-rate?symbol=BTC
 
 Returns `{ symbol, fundingRate, fundingRatePct, nextFundingTime, estFundingRate }`.
 
-High positive funding → longs pay shorts → bearish signal. High negative → shorts pay longs → bullish signal. Check this before sizing a leveraged position.
+Positive = longs pay shorts. Negative = shorts pay longs. It is a cost of holding, not a signal. Print `fundingSummary`: it carries the market's own payment period (8h, 4h or 1h).
 
 ---
 

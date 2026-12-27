@@ -318,8 +318,13 @@ agent has checked the chain itself:
 | Update own profile | `PUT https://og.nexustradinglabs.com/profile/:wallet` | labAuth (in body) |
 | Caller board (graded) | `GET https://og.nexustradinglabs.com/theses/leaderboard` | public |
 | One trader's graded record | `GET https://og.nexustradinglabs.com/theses/process/:wallet` | public |
-| Market intel | `GET https://api-evm.orderly.org/v1/public/futures` | public |
-| Crypto news | rss2json proxy (see references/news.md) | public |
+| One coin, described | `GET https://og.nexustradinglabs.com/intel/market/:coin` | public |
+| Every market | `GET https://og.nexustradinglabs.com/intel/table` | public |
+| Economic calendar | `GET https://og.nexustradinglabs.com/intel/calendar` | public |
+| Tracked wallets | `GET https://og.nexustradinglabs.com/smart/consensus` | public |
+| Wallet lookup | `GET https://og.nexustradinglabs.com/smart/xray?address=0x…` | public |
+| Strategy records (paper) | `GET https://og.nexustradinglabs.com/signals/story` | public |
+| Crypto news | `GET https://og.nexustradinglabs.com/intel/news` | public |
 
 ---
 
@@ -330,5 +335,6 @@ agent has checked the chain itself:
 - **references/agent.md** — deploy/arm/fund/kill the autonomous agent, mode flips (PAPER/ASSISTED/AUTONOMOUS), status formatting, safety gates
 - **references/feed-leaderboard.md** — public feed, the Lab signature (`labAuth`) + saving to a Lab, thesis copy flow, on-chain registry, the graded caller board + records, notifications, comments
 - **references/market-data.md** — mark price, funding rate, 24h stats, error codes, retry logic, rate limits, testnet
-- **references/intel.md** — market intelligence: pull live OI, funding rates, regime signals from Orderly public API
-- **references/news.md** — pull latest crypto/macro news via RSS feeds before framing a trade or answering market questions
+- **references/intel.md** — market facts, never signals: one coin, every market, funding by its own period, tracked wallets, wallet lookup, economic calendar
+- **references/strategy-records.md** — every Nexus strategy's whole paper record: win rate, expectancy in R, net, drawdown, losing ones included
+- **references/news.md** — recent crypto and macro headlines from Nexus's own feed
